@@ -1,0 +1,77 @@
+{
+  "exportedBy": "intune-conflict-detector collector (sample)",
+  "tenant": "contoso.onmicrosoft.com",
+  "aliasMap": {
+    "Logon Options": "device_vendor_msft_policy_config_internetexplorer_logonoptions"
+  },
+  "groupMemberships": {
+    "group:All-Workstations": ["device:WS-001", "device:WS-002", "device:WS-003"],
+    "group:Finance-PCs": ["device:WS-002", "device:WS-050"]
+  },
+  "policies": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "name": "Win - Settings Catalog - Defender",
+      "type": "settingsCatalog",
+      "assignments": [{"target": "group:All-Workstations", "intent": "apply"}],
+      "settings": [
+        {"id": "device_vendor_msft_policy_config_defender_allowrealtimemonitoring", "alias": "Allow Realtime Monitoring", "value": 1},
+        {"id": "device_vendor_msft_policy_config_defender_pua_protection", "alias": "PUA Protection", "value": 1}
+      ]
+    },
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "name": "Finance - Endpoint Security AV",
+      "type": "endpointSecurity",
+      "assignments": [{"target": "group:Finance-PCs", "intent": "apply"}],
+      "settings": [
+        {"id": "device_vendor_msft_policy_config_defender_allowrealtimemonitoring", "alias": "Allow Realtime Monitoring", "value": 0}
+      ]
+    },
+    {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "name": "Admin Template - IE",
+      "type": "administrativeTemplate",
+      "assignments": [{"target": "group:All-Workstations", "intent": "apply"}],
+      "settings": [
+        {"alias": "Logon Options", "value": "Automatic logon only in Intranet zone"}
+      ]
+    },
+    {
+      "id": "44444444-4444-4444-4444-444444444444",
+      "name": "Security Baseline - IE",
+      "type": "endpointSecurity",
+      "assignments": [{"target": "group:All-Workstations", "intent": "apply"}],
+      "settings": [
+        {"id": "device_vendor_msft_policy_config_internetexplorer_logonoptions", "alias": "Internet Explorer Zone Logon Options", "value": "Prompt for user name and password"}
+      ]
+    },
+    {
+      "id": "55555555-5555-5555-5555-555555555555",
+      "name": "Custom OMA-URI - BitLocker",
+      "type": "customOmaUri",
+      "assignments": [{"target": "group:Finance-PCs", "intent": "apply"}],
+      "settings": [
+        {"id": "./Device/Vendor/MSFT/BitLocker/RequireDeviceEncryption", "alias": "Require Device Encryption", "value": 1}
+      ]
+    },
+    {
+      "id": "66666666-6666-6666-6666-666666666666",
+      "name": "Settings Catalog - BitLocker",
+      "type": "settingsCatalog",
+      "assignments": [{"target": "group:All-Workstations", "intent": "apply"}],
+      "settings": [
+        {"id": "./Device/Vendor/MSFT/BitLocker/RequireDeviceEncryption", "alias": "Require Device Encryption", "value": 0}
+      ]
+    },
+    {
+      "id": "77777777-7777-7777-7777-777777777777",
+      "name": "Win - Settings Catalog - Defender (duplicate)",
+      "type": "settingsCatalog",
+      "assignments": [{"target": "group:All-Workstations", "intent": "apply"}],
+      "settings": [
+        {"id": "device_vendor_msft_policy_config_defender_pua_protection", "alias": "PUA Protection", "value": 1}
+      ]
+    }
+  ]
+}
